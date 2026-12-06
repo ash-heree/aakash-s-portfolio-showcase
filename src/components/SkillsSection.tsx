@@ -237,7 +237,7 @@ const SkillsSection = () => {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
+            viewport={{ once: false, margin: "-50px" }}
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
@@ -252,7 +252,7 @@ const SkillsSection = () => {
                 key={cat.title}
                 initial={reduced ? false : SKILL_ENTRANCES[i % 3].initial}
                 whileInView={SKILL_ENTRANCES[i % 3].animate}
-                viewport={{ once: true, margin: "-60px" }}
+                viewport={{ once: false, margin: "-60px" }}
                 transition={{ duration: 0.9, delay: reduced ? 0 : i * 0.16, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ y: -8 }}
                 className="gradient-border group relative rounded-2xl overflow-hidden bg-[#050816]/70 backdrop-blur-xl transition-all duration-300 hover:shadow-[0_20px_50px_rgba(0,245,212,0.2)]"
@@ -285,7 +285,7 @@ const SkillsSection = () => {
             <motion.div
               initial={reduced ? false : { opacity: 0, scale: 0.78, rotateX: 42, y: 90, transformPerspective: 1000, filter: "blur(10px)" }}
               whileInView={{ opacity: 1, scale: 1, rotateX: 0, y: 0, transformPerspective: 1000, filter: "blur(0px)" }}
-              viewport={{ once: true, margin: "-60px" }}
+              viewport={{ once: false, margin: "-60px" }}
               transition={{ duration: 0.95, delay: reduced ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -8 }}
               className="gradient-border group relative rounded-2xl overflow-hidden bg-[#050816]/70 backdrop-blur-xl transition-all duration-300 hover:shadow-[0_20px_50px_rgba(124,58,237,0.2)]"

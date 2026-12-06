@@ -105,7 +105,7 @@ const VolunteerSection = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ duration: 0.6 }}
           className="mb-14"
         >
@@ -127,7 +127,7 @@ const VolunteerSection = () => {
                 key={a.title}
                 initial={reduced ? false : cardEntrances[i]}
                 whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, rotateX: 0, rotateY: 0, transformPerspective: 900, filter: "blur(0px)" }}
-                viewport={{ once: true, margin: "-60px" }}
+                viewport={{ once: false, margin: "-60px" }}
                 transition={{ duration: 0.92, delay: reduced ? 0 : i * 0.17, ease: [0.22, 1, 0.36, 1] }}
                 className="group relative"
               >

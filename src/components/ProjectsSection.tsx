@@ -371,7 +371,7 @@ const ProjectInfo = ({ p, compact = false, onStackEnter, onStackLeave }: { p: Pr
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+      viewport={{ once: false }}
       transition={{ duration: 0.5, delay: 0.1 }}
       className="relative rounded-2xl p-3 sm:p-4 mb-4 backdrop-blur-xl overflow-hidden group/info transition-all duration-300 hover:shadow-[0_0_25px_rgba(0,245,212,0.2)]"
       style={{
@@ -466,7 +466,7 @@ const ProjectsSection = () => {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
+            viewport={{ once: false, margin: "-50px" }}
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
@@ -479,7 +479,7 @@ const ProjectsSection = () => {
             <motion.div
               initial={reduced ? false : { opacity: 0, x: -280, scale: 0.94, rotateY: 24, transformPerspective: 1400, filter: "blur(10px)" }}
               whileInView={{ opacity: 1, x: 0, scale: 1, rotateY: 0, transformPerspective: 1400, filter: "blur(0px)" }}
-              viewport={{ once: true, margin: "-60px" }}
+              viewport={{ once: false, margin: "-60px" }}
               transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
               className="md:col-span-2 lg:col-span-3"
             >
@@ -575,7 +575,7 @@ const ProjectsSection = () => {
                         : { opacity: 0, x: 160, rotateY: 24, transformPerspective: 1000 }
                 }
                 whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, rotateY: 0, transformPerspective: 1000, filter: "blur(0px)" }}
-                viewport={{ once: true, margin: "-60px" }}
+                viewport={{ once: false, margin: "-60px" }}
                 transition={{ duration: 0.9, delay: reduced ? 0 : (i % 3) * 0.15, ease: [0.22, 1, 0.36, 1] }}
                 className="h-full"
               >

@@ -65,7 +65,7 @@ const EducationSection = () => {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
+            viewport={{ once: false, margin: "-50px" }}
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
@@ -80,7 +80,7 @@ const EducationSection = () => {
                 key={i}
                 initial={reduced ? false : entrances[i].initial}
                 whileInView={entrances[i].animate}
-                viewport={{ once: true, margin: "-60px" }}
+                viewport={{ once: false, margin: "-60px" }}
                 transition={{
                   ...transitions[i],
                   delay: reduced ? 0 : 0.2 * i, // 200ms sequential stagger

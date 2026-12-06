@@ -230,7 +230,7 @@ const AchievementsSection = () => {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
+            viewport={{ once: false, margin: "-50px" }}
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
@@ -249,7 +249,7 @@ const AchievementsSection = () => {
                 className="text-2xl font-bold text-white mb-6 font-mono"
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: false }}
                 transition={{ duration: 0.5 }}
               >
                 <span className="text-[#00F5D4]">›</span> {group.label}
@@ -260,7 +260,7 @@ const AchievementsSection = () => {
                     key={index}
                     initial={reduced ? false : ACHIEVEMENT_ENTRANCES[index % 4].initial}
                     whileInView={ACHIEVEMENT_ENTRANCES[index % 4].animate}
-                    viewport={{ once: true, margin: "-60px" }}
+                    viewport={{ once: false, margin: "-60px" }}
                     transition={{ duration: 0.9, delay: reduced ? 0 : index * 0.17, ease: [0.22, 1, 0.36, 1] }}
                   >
                     <FinderCard item={it} icon={group.icon} onClick={() => setSelectedItem({ type: group.type, index })} />

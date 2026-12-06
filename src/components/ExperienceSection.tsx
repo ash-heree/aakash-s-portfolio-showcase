@@ -68,7 +68,7 @@ const ExperienceSection = () => {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
+            viewport={{ once: false, margin: "-50px" }}
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
@@ -84,7 +84,7 @@ const ExperienceSection = () => {
               style={{ background: "linear-gradient(180deg, #00F5D4 0%, #38BDF8 50%, transparent 100%)" }}
               initial={{ scaleY: 0, height: "100%" }}
               whileInView={{ scaleY: 1 }}
-              viewport={{ once: true }}
+              viewport={{ once: false }}
               transition={{ duration: 1.2, ease: "easeOut" }}
             />
 
@@ -94,7 +94,7 @@ const ExperienceSection = () => {
                   key={i}
                   initial={reduced ? false : { opacity: 0, x: i % 2 === 0 ? -180 : 180, rotateY: i % 2 === 0 ? -20 : 20, transformPerspective: 1000, filter: "blur(8px)" }}
                   whileInView={{ opacity: 1, x: 0, rotateY: 0, transformPerspective: 1000, filter: "blur(0px)" }}
-                  viewport={{ once: true, margin: "-60px" }}
+                  viewport={{ once: false, margin: "-60px" }}
                   transition={{ duration: 0.9, delay: reduced ? 0 : i * 0.16, ease: [0.22, 1, 0.36, 1] }}
                   className="relative pl-16 sm:pl-20"
                 >
