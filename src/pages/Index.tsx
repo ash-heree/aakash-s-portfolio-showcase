@@ -12,12 +12,14 @@ import VolunteerSection from "@/components/VolunteerSection";
 import ContactSection from "@/components/ContactSection";
 import CustomCursor from "@/components/CustomCursor";
 import SectionIntroAnimation from "@/components/SectionIntroAnimation";
+import { ScrollDirectionProvider } from "@/components/DirectionalReveal";
 
 const Index = () => {
   const [homeReady, setHomeReady] = useState(false);
   const completeHomeIntro = useCallback(() => setHomeReady(true), []);
 
   return (
+    <ScrollDirectionProvider>
     <div className="min-h-screen bg-background relative">
       <CustomCursor />
       <Navigation />
@@ -45,6 +47,7 @@ const Index = () => {
       <VolunteerSection />
       <ContactSection />
     </div>
+    </ScrollDirectionProvider>
   );
 };
 
