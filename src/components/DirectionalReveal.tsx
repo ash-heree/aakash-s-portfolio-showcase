@@ -113,14 +113,12 @@ const DirectionalReveal = forwardRef<HTMLElement, DirectionalRevealProps>(
 
     const controls = useAnimationControls();
     const reduced = useReducedMotion();
-    const elementRef = useRef<HTMLElement | null>(null);
     const inView = useRef(false);
     const isRevealed = useRef(Boolean(reduced) || initial === false);
-    const hiddenTarget = initial && initial !== false ? initial : visibleTarget;
+    const hiddenTarget = initial !== false && initial !== undefined ? initial : visibleTarget;
 
     const setRef = useCallback(
       (node: HTMLElement | null) => {
-        elementRef.current = node;
         assignRef(forwardedRef, node);
       },
       [forwardedRef],

@@ -1,5 +1,6 @@
 import { Laptop, BarChart3, Brain, GraduationCap } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import DirectionalReveal from "@/components/DirectionalReveal";
 
 const ExperienceSection = () => {
   const reduced = useReducedMotion();
@@ -65,7 +66,7 @@ const ExperienceSection = () => {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-4xl mx-auto">
-          <motion.div
+          <DirectionalReveal
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, margin: "-50px" }}
@@ -75,11 +76,11 @@ const ExperienceSection = () => {
             <p className="font-mono text-xs text-[#00F5D4] mb-3 tracking-widest">// INTERNSHIPS.LOG</p>
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Internships & Training</h2>
             <div className="w-20 h-[2px] bg-gradient-to-r from-transparent via-[#00F5D4] to-transparent mx-auto" />
-          </motion.div>
+          </DirectionalReveal>
 
           <div className="relative">
             {/* timeline line */}
-            <motion.div
+            <DirectionalReveal
               className="absolute left-[22px] sm:left-6 top-0 w-[2px] origin-top"
               style={{ background: "linear-gradient(180deg, #00F5D4 0%, #38BDF8 50%, transparent 100%)" }}
               initial={{ scaleY: 0, height: "100%" }}
@@ -90,9 +91,9 @@ const ExperienceSection = () => {
 
             <div className="space-y-6">
               {experiences.map((exp, i) => (
-                <motion.div
+                <DirectionalReveal
                   key={i}
-                  initial={reduced ? false : { opacity: 0, x: i % 2 === 0 ? -180 : 180, rotateY: i % 2 === 0 ? -20 : 20, transformPerspective: 1000, filter: "blur(8px)" }}
+                  initial={reduced ? false : { opacity: 0, x: i % 2 === 0 ? -120 : 120, rotateY: i % 2 === 0 ? -12 : 12, transformPerspective: 1000, filter: "blur(4px)" }}
                   whileInView={{ opacity: 1, x: 0, rotateY: 0, transformPerspective: 1000, filter: "blur(0px)" }}
                   viewport={{ once: false, margin: "-60px" }}
                   transition={{ duration: 0.9, delay: reduced ? 0 : i * 0.16, ease: [0.22, 1, 0.36, 1] }}
@@ -124,7 +125,7 @@ const ExperienceSection = () => {
                     <p className="text-sm font-mono text-[#38BDF8] mb-3">{exp.organization}</p>
                     <p className="text-white/70 text-sm leading-relaxed">{exp.description}</p>
                   </div>
-                </motion.div>
+                </DirectionalReveal>
               ))}
             </div>
           </div>

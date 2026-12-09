@@ -2,6 +2,7 @@ import { Hand, ShoppingCart, BarChart3, CloudSun, ExternalLink, Github, Brain, C
 import { SiPython, SiFlask, SiPandas, SiHtml5, SiCss, SiJavascript, SiPhp, SiMysql, SiStreamlit, SiDotnet, SiFastapi, SiReact, SiVite, SiTypescript, SiPostgresql, SiGit, SiGithub } from "react-icons/si";
 import { motion, useReducedMotion } from "framer-motion";
 import { useState, useRef, useLayoutEffect, useEffect } from "react";
+import DirectionalReveal from "@/components/DirectionalReveal";
 import { createPortal } from "react-dom";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import aerisRobot from "@/assets/aeris-robot.png.asset.json";
@@ -368,7 +369,7 @@ const MetricTile = ({ icon, label, value, accent = false, pulse = false }: { ico
 
 const ProjectInfo = ({ p, compact = false, onStackEnter, onStackLeave }: { p: Project; compact?: boolean; onStackEnter?: (technologies: string[], rect: DOMRect) => void; onStackLeave?: () => void }) => {
   return (
-    <motion.div
+    <DirectionalReveal
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: false }}
@@ -388,7 +389,7 @@ const ProjectInfo = ({ p, compact = false, onStackEnter, onStackLeave }: { p: Pr
         <MetricTile icon={<Target className="h-3 w-3" />} label="Status" value={p.status ?? "Completed"} accent pulse={(p.status ?? "Completed") === "Completed"} />
         <StackTrigger technologies={p.technologies} />
       </div>
-    </motion.div>
+    </DirectionalReveal>
   );
 };
 
@@ -463,7 +464,7 @@ const ProjectsSection = () => {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-7xl mx-auto">
-          <motion.div
+          <DirectionalReveal
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, margin: "-50px" }}
@@ -473,11 +474,11 @@ const ProjectsSection = () => {
             <p className="font-mono text-xs text-[#00F5D4] mb-3 tracking-widest">// PROJECTS.BENTO</p>
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Featured Projects</h2>
             <div className="w-20 h-[2px] bg-gradient-to-r from-transparent via-[#00F5D4] to-transparent mx-auto" />
-          </motion.div>
+          </DirectionalReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            <motion.div
-              initial={reduced ? false : { opacity: 0, x: -280, scale: 0.94, rotateY: 24, transformPerspective: 1400, filter: "blur(10px)" }}
+            <DirectionalReveal
+              initial={reduced ? false : { opacity: 0, x: -150, scale: 0.94, rotateY: 16, transformPerspective: 1400, filter: "blur(4px)" }}
               whileInView={{ opacity: 1, x: 0, scale: 1, rotateY: 0, transformPerspective: 1400, filter: "blur(0px)" }}
               viewport={{ once: false, margin: "-60px" }}
               transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
@@ -560,19 +561,19 @@ const ProjectsSection = () => {
                   </div>
                 </div>
               </TiltCard>
-            </motion.div>
+            </DirectionalReveal>
 
             {others.map((p, i) => (
-              <motion.div
+              <DirectionalReveal
                 key={p.title}
                 initial={
                   reduced
                     ? false
                     : i % 3 === 0
-                      ? { opacity: 0, x: -160, rotateY: -24, transformPerspective: 1000 }
+                      ? { opacity: 0, x: -100, rotateY: -16, transformPerspective: 1000 }
                       : i % 3 === 1
-                        ? { opacity: 0, x: 110, y: 90, scale: 0.9, rotate: 2.5, filter: "blur(10px)" }
-                        : { opacity: 0, x: 160, rotateY: 24, transformPerspective: 1000 }
+                        ? { opacity: 0, x: 80, y: 60, scale: 0.9, rotate: 2.5, filter: "blur(4px)" }
+                        : { opacity: 0, x: 100, rotateY: 16, transformPerspective: 1000 }
                 }
                 whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, rotateY: 0, transformPerspective: 1000, filter: "blur(0px)" }}
                 viewport={{ once: false, margin: "-60px" }}
@@ -651,7 +652,7 @@ const ProjectsSection = () => {
                     </div>
                   </div>
                 </TiltCard>
-              </motion.div>
+              </DirectionalReveal>
             ))}
           </div>
         </div>

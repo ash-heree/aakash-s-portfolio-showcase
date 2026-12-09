@@ -6,23 +6,24 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useState, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import DirectionalReveal from "@/components/DirectionalReveal";
 
 // Section identity: each card gets a different 3D rotation / zoom / slide entrance, cycled sequentially.
 const ACHIEVEMENT_ENTRANCES = [
   { // 3D flip in from the left
-    initial: { opacity: 0, rotateY: -60, x: -130, transformPerspective: 900 },
+    initial: { opacity: 0, rotateY: -20, x: -90, transformPerspective: 900 },
     animate: { opacity: 1, rotateY: 0, x: 0, transformPerspective: 900 },
   },
   { // controlled zoom with blur-to-sharp focus
-    initial: { opacity: 0, scale: 0.55, filter: "blur(14px)" },
+    initial: { opacity: 0, scale: 0.82, filter: "blur(4px)" },
     animate: { opacity: 1, scale: 1, filter: "blur(0px)" },
   },
   { // tilted slide in from the right
-    initial: { opacity: 0, rotate: -7, x: 150, y: 60, filter: "blur(8px)" },
+    initial: { opacity: 0, rotate: -4, x: 100, y: 40, filter: "blur(4px)" },
     animate: { opacity: 1, rotate: 0, x: 0, y: 0, filter: "blur(0px)" },
   },
   { // 3D flip up from below
-    initial: { opacity: 0, rotateX: 65, y: 110, transformPerspective: 900 },
+    initial: { opacity: 0, rotateX: 20, y: 70, transformPerspective: 900 },
     animate: { opacity: 1, rotateX: 0, y: 0, transformPerspective: 900 },
   },
 ];
@@ -227,7 +228,7 @@ const AchievementsSection = () => {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-6xl mx-auto">
-          <motion.div
+          <DirectionalReveal
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, margin: "-50px" }}
@@ -237,7 +238,7 @@ const AchievementsSection = () => {
             <p className="font-mono text-xs text-[#00F5D4] mb-3 tracking-widest">// ACHIEVEMENTS.LS</p>
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Achievements</h2>
             <div className="w-20 h-[2px] bg-gradient-to-r from-transparent via-[#00F5D4] to-transparent mx-auto" />
-          </motion.div>
+          </DirectionalReveal>
 
           {[
             { label: "Certifications", items: certifications, type: "certification", icon: <Award className="h-6 w-6" /> },
@@ -245,7 +246,7 @@ const AchievementsSection = () => {
             { label: "Internships", items: internships, type: "internship", icon: <Briefcase className="h-6 w-6" /> },
           ].map((group) => (
             <div key={group.label} className="mb-14 last:mb-0">
-              <motion.h3
+              <DirectionalReveal as="h3"
                 className="text-2xl font-bold text-white mb-6 font-mono"
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -253,10 +254,10 @@ const AchievementsSection = () => {
                 transition={{ duration: 0.5 }}
               >
                 <span className="text-[#00F5D4]">›</span> {group.label}
-              </motion.h3>
+              </DirectionalReveal>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {group.items.map((it, index) => (
-                  <motion.div
+                  <DirectionalReveal
                     key={index}
                     initial={reduced ? false : ACHIEVEMENT_ENTRANCES[index % 4].initial}
                     whileInView={ACHIEVEMENT_ENTRANCES[index % 4].animate}
@@ -264,7 +265,7 @@ const AchievementsSection = () => {
                     transition={{ duration: 0.9, delay: reduced ? 0 : index * 0.17, ease: [0.22, 1, 0.36, 1] }}
                   >
                     <FinderCard item={it} icon={group.icon} onClick={() => setSelectedItem({ type: group.type, index })} />
-                  </motion.div>
+                  </DirectionalReveal>
                 ))}
               </div>
             </div>

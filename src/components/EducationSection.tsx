@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { GraduationCap } from "lucide-react";
+import DirectionalReveal from "@/components/DirectionalReveal";
 
 const EducationSection = () => {
   const reduced = useReducedMotion();
@@ -7,19 +8,19 @@ const EducationSection = () => {
   // Four genuinely different, GPU-friendly cinematic entrances (transform + opacity + filter only).
   const entrances = [
     { // MCA — long slide in from the left with a 3D Y-rotation
-      initial: { opacity: 0, x: -340, rotateY: -38, transformPerspective: 900 },
+      initial: { opacity: 0, x: -180, rotateY: -18, transformPerspective: 900 },
       animate: { opacity: 1, x: 0, rotateY: 0, transformPerspective: 900 },
     },
     { // BCA — slide in from the right with a perspective tilt and a slightly springier curve
-      initial: { opacity: 0, x: 300, rotateY: 30, transformPerspective: 800 },
+      initial: { opacity: 0, x: 160, rotateY: 16, transformPerspective: 800 },
       animate: { opacity: 1, x: 0, rotateY: 0, transformPerspective: 800 },
     },
     { // Higher Secondary — cinematic rise from far below with blur-to-sharp focus
-      initial: { opacity: 0, y: 150, filter: "blur(14px)" },
+      initial: { opacity: 0, y: 90, filter: "blur(4px)" },
       animate: { opacity: 1, y: 0, filter: "blur(0px)" },
     },
     { // Secondary — 3D flip + zoom combo, rotating naturally into place
-      initial: { opacity: 0, scale: 0.7, rotateY: -50, rotate: -6, transformPerspective: 1000 },
+      initial: { opacity: 0, scale: 0.84, rotateY: -18, rotate: -3, transformPerspective: 1000 },
       animate: { opacity: 1, scale: 1, rotateY: 0, rotate: 0, transformPerspective: 1000 },
     },
   ];
@@ -62,7 +63,7 @@ const EducationSection = () => {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-4xl mx-auto">
-          <motion.div
+          <DirectionalReveal
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, margin: "-50px" }}
@@ -72,11 +73,11 @@ const EducationSection = () => {
             <p className="font-mono text-xs text-[#00F5D4] mb-3 tracking-widest">// EDUCATION.TIMELINE</p>
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Education</h2>
             <div className="w-20 h-[2px] bg-gradient-to-r from-transparent via-[#00F5D4] to-transparent mx-auto" />
-          </motion.div>
+          </DirectionalReveal>
 
           <div className="grid sm:grid-cols-2 gap-5">
             {education.map((edu, i) => (
-              <motion.div
+              <DirectionalReveal
                 key={i}
                 initial={reduced ? false : entrances[i].initial}
                 whileInView={entrances[i].animate}
@@ -111,7 +112,7 @@ const EducationSection = () => {
                   <span className="font-mono text-white/60">{edu.status}</span>
                   <span className="font-mono font-semibold text-[#00FF88]">{edu.percentage}</span>
                 </div>
-              </motion.div>
+              </DirectionalReveal>
             ))}
           </div>
         </div>

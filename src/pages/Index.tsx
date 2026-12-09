@@ -20,33 +20,33 @@ const Index = () => {
 
   return (
     <ScrollDirectionProvider>
-    <div className="min-h-screen bg-background relative">
-      <CustomCursor />
-      <Navigation />
-      {!homeReady && <SectionIntroAnimation section="home" onComplete={completeHomeIntro} />}
-      <AnimatePresence>
-        {homeReady ? (
-          <motion.div
-            key="home-content"
-            initial={{ opacity: 0, scale: 1.012 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <HeroSection />
-          </motion.div>
-        ) : (
-          <div key="home-placeholder" className="min-h-screen bg-[#050816]" aria-hidden="true" />
-        )}
-      </AnimatePresence>
-      <AboutSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <ExperienceSection />
-      <EducationSection />
-      <AchievementsSection />
-      <VolunteerSection />
-      <ContactSection />
-    </div>
+      <div className="min-h-screen bg-background relative">
+        <CustomCursor />
+        <Navigation />
+        {!homeReady && <SectionIntroAnimation section="home" onComplete={completeHomeIntro} />}
+        <AnimatePresence>
+          {homeReady ? (
+            <motion.div
+              key="home-content"
+              initial={{ opacity: 0, scale: 1.012 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <HeroSection />
+            </motion.div>
+          ) : (
+            <div key="home-placeholder" className="min-h-screen bg-[#050816]" aria-hidden="true" />
+          )}
+        </AnimatePresence>
+        <AboutSection />
+        <SkillsSection />
+        <ProjectsSection />
+        <ExperienceSection />
+        <EducationSection />
+        <AchievementsSection />
+        <VolunteerSection />
+        <ContactSection />
+      </div>
     </ScrollDirectionProvider>
   );
 };

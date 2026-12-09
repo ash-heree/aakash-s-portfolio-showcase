@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
+import DirectionalReveal from "@/components/DirectionalReveal";
 import { Code2, Layout, Server, Database, Wrench, Brain, Network, LineChart, Waves, Package, Table, Palette } from "lucide-react";
 import {
   SiPython, SiCplusplus, SiC, SiHtml5, SiCss, SiJavascript, SiReact,
@@ -193,7 +194,7 @@ const ProficiencyBar = ({ name, value, delay }: { name: string; value: number; d
       <span className="text-[#00F5D4]">{value}%</span>
     </div>
     <div className="h-1.5 rounded-full bg-white/5 overflow-hidden border border-white/5">
-      <motion.div
+      <DirectionalReveal
         initial={{ width: 0 }}
         whileInView={{ width: `${value}%` }}
         viewport={{ once: true, margin: "-30px" }}
@@ -207,15 +208,15 @@ const ProficiencyBar = ({ name, value, delay }: { name: string; value: number; d
 // Section identity: alternating 3D flip entrances — left flip, upward blur-rise, right flip.
 const SKILL_ENTRANCES = [
   { // flip in from the left
-    initial: { opacity: 0, x: -150, rotateY: -55, transformPerspective: 900 },
+    initial: { opacity: 0, x: -100, rotateY: -18, transformPerspective: 900 },
     animate: { opacity: 1, x: 0, rotateY: 0, transformPerspective: 900 },
   },
   { // rise from below with a blur-to-sharp focus
-    initial: { opacity: 0, y: 130, scale: 0.92, filter: "blur(12px)" },
+    initial: { opacity: 0, y: 80, scale: 0.92, filter: "blur(4px)" },
     animate: { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" },
   },
   { // flip in from the right
-    initial: { opacity: 0, x: 150, rotateY: 55, transformPerspective: 900 },
+    initial: { opacity: 0, x: 100, rotateY: 18, transformPerspective: 900 },
     animate: { opacity: 1, x: 0, rotateY: 0, transformPerspective: 900 },
   },
 ];
@@ -234,7 +235,7 @@ const SkillsSection = () => {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-6xl mx-auto">
-          <motion.div
+          <DirectionalReveal
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, margin: "-50px" }}
@@ -244,11 +245,11 @@ const SkillsSection = () => {
             <p className="font-mono text-xs text-[#00F5D4] mb-3 tracking-widest">// SKILLS.MATRIX</p>
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Skills & Expertise</h2>
             <div className="w-20 h-[2px] bg-gradient-to-r from-transparent via-[#00F5D4] to-transparent mx-auto" />
-          </motion.div>
+          </DirectionalReveal>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {CATEGORIES.map((cat, i) => (
-              <motion.div
+              <DirectionalReveal
                 key={cat.title}
                 initial={reduced ? false : SKILL_ENTRANCES[i % 3].initial}
                 whileInView={SKILL_ENTRANCES[i % 3].animate}
@@ -278,12 +279,12 @@ const SkillsSection = () => {
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </DirectionalReveal>
             ))}
 
             {/* proficiency widget */}
-            <motion.div
-              initial={reduced ? false : { opacity: 0, scale: 0.78, rotateX: 42, y: 90, transformPerspective: 1000, filter: "blur(10px)" }}
+            <DirectionalReveal
+              initial={reduced ? false : { opacity: 0, scale: 0.88, rotateX: 18, y: 60, transformPerspective: 1000, filter: "blur(4px)" }}
               whileInView={{ opacity: 1, scale: 1, rotateX: 0, y: 0, transformPerspective: 1000, filter: "blur(0px)" }}
               viewport={{ once: false, margin: "-60px" }}
               transition={{ duration: 0.95, delay: reduced ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
@@ -304,7 +305,7 @@ const SkillsSection = () => {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </DirectionalReveal>
           </div>
         </div>
       </div>
