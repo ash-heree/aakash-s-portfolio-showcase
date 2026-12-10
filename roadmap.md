@@ -1,6 +1,6 @@
 # Task roadmap
-- [ ] Enable reversible scroll entrances for portfolio cards while retaining their individual motion and reduced-motion behavior.
-- [ ] Verify repeated down/up scrolling across the affected sections, including touch-sized and reduced-motion views.
+- [ ] Enable direction-aware portfolio card entrances: reveal on downward scroll, reverse on upward exit, and skip upward entry.
+- [ ] Verify repeated scroll cycles across all card sections on desktop and mobile, plus reduced-motion behavior.
 - [ ] Confirm typecheck and preview diagnostics are clean.
 - [x] Add section-specific Contact card entrances with reduced-motion support.
 - [x] Add distinct staggered Volunteer card entrances with reduced-motion support.

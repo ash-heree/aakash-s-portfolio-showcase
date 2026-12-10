@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useMotionValue, useTransform, animate, useReducedMotion } from "framer-motion";
 import AboutIntro from "./AboutIntro";
 import { User, Target, Rocket, GitBranch, Cpu, MemoryStick, MapPin, Clock, Activity, FolderGit2, Briefcase, Award, Presentation } from "lucide-react";
+import DirectionalReveal from "@/components/DirectionalReveal";
 
 /* ---------- Terminal ---------- */
 type Line =
@@ -35,7 +36,7 @@ const LiveTime = () => {
 };
 
 const Terminal = () => {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const [step, setStep] = useState(0);
 
@@ -48,9 +49,9 @@ const Terminal = () => {
   }, [inView, step]);
 
   return (
-    <motion.div
+    <DirectionalReveal
       ref={ref}
-      initial={{ opacity: 0, x: 130, rotateY: 14, transformPerspective: 1100, filter: "blur(10px)" }}
+      initial={{ opacity: 0, x: 90, rotateY: 10, transformPerspective: 1100, filter: "blur(4px)" }}
       whileInView={{ opacity: 1, x: 0, rotateY: 0, transformPerspective: 1100, filter: "blur(0px)" }}
       viewport={{ once: false, margin: "-80px" }}
       transition={{ duration: 0.95, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
@@ -91,7 +92,7 @@ const Terminal = () => {
           </>
         )}
       </div>
-    </motion.div>
+    </DirectionalReveal>
   );
 };
 
@@ -102,7 +103,7 @@ const StatCard = ({
   label,
   delay = 0,
 }: { icon: React.ReactNode; to: number; label: string; delay?: number }) => {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-50px" });
   const mv = useMotionValue(0);
   const rounded = useTransform(mv, (v) => Math.floor(v).toString().padStart(2, "0"));
@@ -115,9 +116,9 @@ const StatCard = ({
   }, [inView, to]);
 
   return (
-    <motion.div
+    <DirectionalReveal
       ref={ref}
-      initial={{ opacity: 0, y: 44, scale: 0.94, filter: "blur(6px)" }}
+      initial={{ opacity: 0, y: 28, scale: 0.96, filter: "blur(3px)" }}
       whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
       viewport={{ once: false, margin: "-40px" }}
       transition={{ duration: 0.75, delay }}
@@ -131,7 +132,7 @@ const StatCard = ({
         <div className="text-3xl sm:text-4xl font-bold font-mono text-[#00F5D4] leading-none">{val}+</div>
       </div>
       <div className="text-xs sm:text-sm text-white/60 uppercase tracking-wider">{label}</div>
-    </motion.div>
+    </DirectionalReveal>
   );
 };
 
@@ -234,7 +235,7 @@ const AboutSection = () => {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         style={revealed ? undefined : { pointerEvents: "none" }}
       >
-        <motion.div
+        <DirectionalReveal
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false }}
@@ -258,13 +259,13 @@ const AboutSection = () => {
               )}
             </span>
           </p>
-        </motion.div>
+        </DirectionalReveal>
 
 
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
           {/* LEFT: premium glass card */}
-          <motion.div
-            initial={reduced ? false : { opacity: 0, x: -130, rotateY: -14, transformPerspective: 1100, filter: "blur(10px)" }}
+          <DirectionalReveal
+            initial={reduced ? false : { opacity: 0, x: -90, rotateY: -10, transformPerspective: 1100, filter: "blur(4px)" }}
             whileInView={{ opacity: 1, x: 0, rotateY: 0, transformPerspective: 1100, filter: "blur(0px)" }}
             viewport={{ once: false, margin: "-80px" }}
             transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
@@ -296,7 +297,7 @@ const AboutSection = () => {
               <StatCard icon={<Award className="h-5 w-5" />} to={6} label="Certifications" delay={0.16} />
               <StatCard icon={<Presentation className="h-5 w-5" />} to={5} label="Workshops" delay={0.24} />
             </div>
-          </motion.div>
+          </DirectionalReveal>
 
           {/* RIGHT: terminal */}
           <Terminal />

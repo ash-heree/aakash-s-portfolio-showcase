@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Mail, Phone, MapPin, Linkedin, Github, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import DirectionalReveal from "@/components/DirectionalReveal";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -95,7 +96,7 @@ const ContactSection = () => {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-5xl mx-auto">
-          <motion.div
+          <DirectionalReveal
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, margin: "-50px" }}
@@ -108,13 +109,13 @@ const ContactSection = () => {
             <p className="text-white/70 max-w-2xl mx-auto">
               Open to opportunities, collaborations, and conversations with fellow builders.
             </p>
-          </motion.div>
+          </DirectionalReveal>
 
           <div className="grid lg:grid-cols-5 gap-6">
             {/* Contact form - terminal style */}
-            <motion.form
+            <DirectionalReveal as="form"
               onSubmit={submit}
-              initial={reduced ? false : { opacity: 0, x: -150, scale: 0.94, rotateY: -16, transformPerspective: 1100, filter: "blur(9px)" }}
+              initial={reduced ? false : { opacity: 0, x: -100, scale: 0.94, rotateY: -12, transformPerspective: 1100, filter: "blur(4px)" }}
               whileInView={{ opacity: 1, x: 0, scale: 1, rotateY: 0, transformPerspective: 1100, filter: "blur(0px)" }}
               viewport={{ once: false, margin: "-60px" }}
               transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
@@ -202,7 +203,7 @@ const ContactSection = () => {
                   )}
                 </AnimatePresence>
               </div>
-            </motion.form>
+            </DirectionalReveal>
 
             {/* Contact cards */}
             <div
@@ -222,9 +223,9 @@ const ContactSection = () => {
                   </div>
                 );
                 return (
-                  <motion.div
+                  <DirectionalReveal
                     key={info.label}
-                    initial={reduced ? false : { opacity: 0, x: i % 2 === 0 ? 120 : -90, y: i % 2 === 0 ? 0 : 48, scale: 0.94, rotateY: i % 2 === 0 ? 14 : -12, transformPerspective: 900, filter: "blur(7px)" }}
+                    initial={reduced ? false : { opacity: 0, x: i % 2 === 0 ? 80 : -70, y: i % 2 === 0 ? 0 : 32, scale: 0.94, rotateY: i % 2 === 0 ? 10 : -10, transformPerspective: 900, filter: "blur(4px)" }}
                     whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, rotateY: 0, transformPerspective: 900, filter: "blur(0px)" }}
                     viewport={{ once: false, margin: "-50px" }}
                     transition={{ duration: 0.82, delay: reduced ? 0 : i * 0.14, ease: [0.22, 1, 0.36, 1] }}
@@ -240,13 +241,13 @@ const ContactSection = () => {
                         {inner}
                       </a>
                     ) : inner}
-                  </motion.div>
+                  </DirectionalReveal>
                 );
               })}
             </div>
           </div>
 
-          <motion.div
+          <DirectionalReveal
             className="mt-16 pt-8 border-t border-white/10"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -256,7 +257,7 @@ const ContactSection = () => {
             <p className="text-center text-xs font-mono text-white/40">
               <span className="text-[#00F5D4]">$</span> © 2025 Aakash S. All rights reserved.
             </p>
-          </motion.div>
+          </DirectionalReveal>
         </div>
       </div>
     </section>

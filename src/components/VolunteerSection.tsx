@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Heart, Image as ImageIcon, FolderTree } from "lucide-react";
+import DirectionalReveal from "@/components/DirectionalReveal";
 
 const activities = [
   {
@@ -77,9 +78,9 @@ const WaveBackground = () => {
 const VolunteerSection = () => {
   const reduced = useReducedMotion();
   const cardEntrances = [
-    { opacity: 0, x: -140, rotateY: -28, transformPerspective: 900, filter: "blur(9px)" },
-    { opacity: 0, y: 130, scale: 0.88, rotateX: 18, transformPerspective: 900, filter: "blur(12px)" },
-    { opacity: 0, x: 140, rotateY: 28, transformPerspective: 900, filter: "blur(9px)" },
+    { opacity: 0, x: -100, rotateY: -16, transformPerspective: 900, filter: "blur(4px)" },
+    { opacity: 0, y: 80, scale: 0.92, rotateX: 12, transformPerspective: 900, filter: "blur(4px)" },
+    { opacity: 0, x: 100, rotateY: 16, transformPerspective: 900, filter: "blur(4px)" },
   ];
   return (
     <section
@@ -102,7 +103,7 @@ const VolunteerSection = () => {
       />
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <motion.div
+        <DirectionalReveal
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false }}
@@ -117,13 +118,13 @@ const VolunteerSection = () => {
             <span className="text-[#00FF88]">$</span> ls ~/campus/contributions
           </p>
           <div className="mt-3 h-px w-24 bg-gradient-to-r from-[#00F5D4] to-transparent" />
-        </motion.div>
+        </DirectionalReveal>
 
         <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
           {activities.map((a, i) => {
             const Icon = a.icon;
             return (
-              <motion.div
+              <DirectionalReveal
                 key={a.title}
                 initial={reduced ? false : cardEntrances[i]}
                 whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, rotateX: 0, rotateY: 0, transformPerspective: 900, filter: "blur(0px)" }}
@@ -160,7 +161,7 @@ const VolunteerSection = () => {
                     <span className="text-[#00FF88]">●</span> contribution_logged
                   </div>
                 </div>
-              </motion.div>
+              </DirectionalReveal>
             );
           })}
         </div>
